@@ -1,0 +1,35 @@
+[package]
+name = "shipshak"
+version = "0.1.0"
+edition = "2021"
+description = "Screenshot tool that names files for you"
+authors = ["Ekin Yalgin"]
+license = "MIT"
+repository = "https://github.com/ekinyalgin/shipshak"
+
+[[bin]]
+name = "Shipshak"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+cc = "1"
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-clipboard-manager = "=2.3.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+png = "=0.18.1"
+image = { version = "=0.25.10", default-features = false, features = ["jpeg"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_SystemInformation", "Win32_System_Diagnostics_ToolHelp", "Win32_Security", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_HiDpi", "Win32_Storage_Xps"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 16

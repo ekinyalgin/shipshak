@@ -1,0 +1,363 @@
+.capture-body {
+  margin: 0;
+  overflow: hidden;
+}
+.capture-tool {
+  --capture-icon: 14px;
+  --capture-button: 26px;
+  --capture-line: color-mix(in srgb, var(--text-primary) 20%, transparent);
+  position: fixed;
+  inset: 0;
+  background: var(--surface-root);
+  user-select: none;
+}
+.capture-screen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+.capture-selection {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid var(--accent-color);
+}
+.capture-selection > span {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 0;
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+.capture-toolbar {
+  position: fixed;
+  bottom: 48px;
+  right: 12px;
+  max-width: calc(100dvw - 16px);
+  overflow-x: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--surface-menu);
+  color: var(--text-primary);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.capture-toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--capture-button);
+  height: var(--capture-button);
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-primary);
+}
+.capture-toolbar svg {
+  width: var(--capture-icon);
+  height: var(--capture-icon);
+}
+.capture-toolbar button:hover:not(:disabled),
+.capture-toolbar button[aria-expanded="true"]:not([aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+}
+.capture-toolbar button[aria-pressed="true"] {
+  color: var(--accent-color);
+}
+.capture-toolbar button:disabled {
+  opacity: var(--disabled-opacity);
+}
+.capture-toolbar :is(button, input, select):focus-visible,
+.capture-panel :is(button, input):focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+.capture-toolbar .capture-labeled {
+  padding: 0 10px;
+  font-size: 13px;
+}
+.capture-toolbar .capture-primary,
+.capture-toolbar .capture-primary:hover:not(:disabled) {
+  background: var(--accent-color);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.capture-toolbar .capture-primary:hover:not(:disabled) { filter: brightness(1.1); }
+.capture-toolbar .capture-chevron { min-width: 22px; }
+.capture-chevron svg { width: 14px; height: 14px; }
+.capture-split {
+  display: flex;
+  border-radius: 5px;
+}
+.capture-toolbar input[type="color"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 4px 0 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: transparent;
+  appearance: none;
+}
+.capture-toolbar select {
+  width: 42px;
+  padding: 5px 0;
+  font-size: 11px;
+  background: transparent;
+  border: 0;
+  color: var(--text-primary);
+}
+.capture-separator {
+  display: block;
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--capture-line);
+}
+.capture-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.capture-output { gap: 6px; }
+.capture-toolbar > * {
+  flex-shrink: 0;
+}
+.capture-shade {
+  position: absolute;
+  pointer-events: none;
+  background: rgb(0 0 0 / 0.32);
+}
+.capture-hand .capture-screen {
+  cursor: grab;
+}
+.capture-hand .capture-screen:active {
+  cursor: grabbing;
+}
+.capture-handle {
+  position: absolute;
+  pointer-events: auto;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid var(--surface-pane);
+  background: var(--accent-color);
+  transform: translate(-50%, -50%);
+  touch-action: none;
+}
+.handle-n {
+  left: 50%;
+  top: 0;
+  cursor: ns-resize;
+}
+.handle-ne {
+  left: 100%;
+  top: 0;
+  cursor: nesw-resize;
+}
+.handle-e {
+  left: 100%;
+  top: 50%;
+  cursor: ew-resize;
+}
+.handle-se {
+  left: 100%;
+  top: 100%;
+  cursor: nwse-resize;
+}
+.handle-s {
+  left: 50%;
+  top: 100%;
+  cursor: ns-resize;
+}
+.handle-sw {
+  left: 0;
+  top: 100%;
+  cursor: nesw-resize;
+}
+.handle-w {
+  left: 0;
+  top: 50%;
+  cursor: ew-resize;
+}
+.handle-nw {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+.capture-window-outline {
+  position: absolute;
+  border: 2px solid var(--accent-color);
+  pointer-events: none;
+}
+.capture-window-outline span {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--surface-sidebar);
+  color: var(--text-primary);
+  padding: 4px 7px;
+}
+.capture-hint {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.capture-magnifier {
+  position: fixed;
+  padding: 6px;
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  pointer-events: none;
+}
+.capture-magnifier canvas,
+.capture-picked {
+  display: block;
+  width: 143px;
+  height: 143px;
+  border-radius: 4px;
+}
+.capture-picked {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  place-items: center;
+  animation: capture-picked 160ms ease-out;
+}
+@keyframes capture-picked {
+  from { clip-path: circle(8px); }
+  to { clip-path: circle(102px); }
+}
+.capture-color {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 6px 2px 0;
+  font-size: 13px;
+}
+.capture-color > span:last-child:not(.capture-swatch) {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.capture-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+/* Color picked: only the magnifier stays while the capture closes. */
+.capture-done :is(.capture-shade, .capture-toolbar, .capture-hint) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .capture-picked { animation: none; }
+}
+
+/* Early selection uses the live desktop through a transparent surface while
+   the already-frozen source pixels arrive. Copied pixels never include this veil. */
+:root.capture-host,
+.capture-host body,
+.capture-host #root,
+.capture-tool {
+  background: transparent;
+}
+
+.capture-panel {
+  position: fixed;
+  z-index: 2;
+  width: 316px;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  outline: 0;
+  color-scheme: dark;
+  background: var(--surface-menu);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.capture-panel > * + * { margin-top: 18px; }
+.capture-panel header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.capture-panel :is(h2, h3, p, dl, dd, fieldset) { margin: 0; padding: 0; border: 0; }
+.capture-panel > fieldset + section,
+.capture-panel > section + fieldset,
+.capture-panel > header + fieldset,
+.capture-panel > fieldset + fieldset,
+.capture-panel > section + section { margin-top: 18px; }
+.capture-panel h2 { font-size: 16px; font-weight: 600; }
+.capture-panel :is(h3, legend) { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
+.capture-panel :is(p, small) { color: var(--text-secondary); font-size: 12px; }
+.capture-panel strong { font-weight: 500; }
+.capture-panel small { display: block; }
+.capture-panel input { accent-color: var(--accent-color); }
+.capture-panel button { display: flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-input); color: var(--text-primary); }
+.capture-panel button:hover:not(:disabled) { border-color: var(--accent-color); }
+.capture-panel .capture-close { padding: 5px; border-color: transparent; background: transparent; }
+.capture-panel :is(button, fieldset):disabled { opacity: var(--disabled-opacity); }
+:root[data-theme="light"] .capture-panel { color-scheme: light; }
+.capture-label { position: absolute; display: flex; align-items: center; outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.capture-label span { display: grid; place-items: center; flex-shrink: 0; border-radius: 50%; background: #fff; }
+.capture-label input { min-width: 1em; padding: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; field-sizing: content; }
+@supports not (field-sizing: content) { .capture-label input { width: 12em; } }
+.capture-label input::placeholder { color: inherit; opacity: 0.7; }
+.capture-backdrop { position: absolute; pointer-events: none; }
+.capture-fills { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; }
+.capture-panel .capture-fills button { justify-content: center; aspect-ratio: 1; padding: 0; }
+.capture-panel .capture-fills button[aria-pressed="true"] { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.capture-segments.capture-segments-three { grid-template-columns: repeat(3, 1fr); }
+.capture-segments-three label { padding: 6px; text-align: center; }
+.capture-always { padding-top: 14px; border-top: 1px solid var(--capture-line); }
+.capture-choice { display: flex; align-items: flex-start; gap: 9px; padding: 5px 0; cursor: pointer; }
+.capture-choice input { flex-shrink: 0; width: 15px; height: 15px; margin: 2px 0 0; }
+.capture-extra { align-items: center; }
+.capture-extra input { margin: 0; }
+.capture-about { display: flex; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid var(--capture-line); color: var(--text-secondary); font-size: 12px; }
+.capture-about span { flex: 1; }
+.capture-panel .capture-about button { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; cursor: pointer; }
+.capture-panel .capture-about button:hover:not(:disabled) { color: var(--text-primary); text-decoration: underline; }
+.capture-segments { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.capture-segments label { position: relative; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-input); cursor: pointer; }
+.capture-segments label:has(:checked) { border-color: var(--accent-color); }
+.capture-segments label:has(:focus-visible) { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+.capture-segments input { position: absolute; opacity: 0; }
+.capture-folder { display: flex; align-items: center; gap: 12px; }
+.capture-folder > span { flex: 1; min-width: 0; }
+.capture-folder :is(strong, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.capture-toolbar input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.capture-toolbar input[type="color"]::-webkit-color-swatch { border: 0; }
+.capture-toolbar input[type="color"]::-moz-color-swatch { border: 0; }
+.capture-toolbar select option { background: var(--surface-menu); color: var(--text-primary); }
+.capture-toolbar-vertical {
+  flex-direction: column;
+  max-height: calc(100dvh - 16px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.capture-toolbar-vertical :is(.capture-group, .capture-split) { flex-direction: column; }
+.capture-toolbar-vertical .capture-separator { width: 20px; height: 1px; margin: 4px 0; }
+.capture-toolbar-vertical .capture-labeled { padding: 0; }
+.capture-toolbar-vertical .capture-labeled span { display: none; }
+.capture-toolbar-vertical input[type="color"] { margin: 6px 0 4px; }

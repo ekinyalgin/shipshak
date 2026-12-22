@@ -1,0 +1,13 @@
+{
+  "identifier": "screenshot-capability",
+  "description": "Local capture overlay: image resources and write-only clipboard",
+  "windows": [
+    "screenshot"
+  ],
+  "permissions": [
+    "core:default",
+    "dialog:allow-open",
+    "clipboard-manager:allow-write-text",
+    "clipboard-manager:allow-write-image"
+  ]
+}
