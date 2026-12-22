@@ -7,15 +7,10 @@ import { handlers } from "./mock/tauri";
 import "../src/base.css";
 import "./harness.css";
 
-// Colors mirror the installed app's current graphite theme.
+// Same as a fresh install: no saved colors, so missing defaults show up here.
 let preferences: CapturePreferences = {
   version: 1, color: "#ff2e3f", width: 3, tool: "pen", selectionMode: "area", theme: "graphite",
-  colors: {
-    "--accent-color": "#0bf4f0", "--disabled-opacity": "0.35", "--line": "#333333",
-    "--surface-input": "#1b1b1b", "--surface-menu": "#2c2c2c", "--surface-pane": "#18191c",
-    "--surface-panel": "#18191c", "--surface-root": "#18191c", "--surface-selected": "#163c3e", "--surface-sidebar": "#1f2023",
-    "--text-muted": "#929292", "--text-primary": "#ffffff", "--text-secondary": "#c2c2c2",
-  },
+  colors: {},
   saveFolder: "C:\\Users\\you\\Pictures\\Shipshak", saveFormat: "jpg", useDefaultName: false, askSaveFolder: false,
 };
 let serial = 0;

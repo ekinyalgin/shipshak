@@ -394,6 +394,9 @@ export default function ScreenshotTool({
     document.documentElement.classList.add("capture-host");
     for (const [key, value] of Object.entries({
       ...presets.graphite,
+      // Not part of the shared presets; a fresh install has no saved colors.
+      "--accent-color": "#0bf4f0",
+      "--surface-menu": "#2c2c2c",
       ...initialInfo.colors,
     }))
       document.documentElement.style.setProperty(key, value);

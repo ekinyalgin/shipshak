@@ -6,7 +6,7 @@ export const invoke = async <T,>(name: string, args?: any): Promise<T> =>
 export const listen = async (_name: string, _callback: unknown) => () => {};
 export const open = async (_options: unknown) => "C:\\Users\\you\\Pictures\\Shipshak";
 export const writeImage = async (image: unknown) => { handlers.output?.(image); };
-export const getVersion = async () => "0.1.0";
+export const getVersion = async () => "0.1.1";
 export const writeText = async (_text: string) => {};
 export const Image = {
   new: async (bytes: Uint8Array, w: number, h: number) => ({ bytes, w, h, close: async () => {} }),

@@ -1328,7 +1328,7 @@ pub fn run_standalone() {
     };
     use tauri_plugin_autostart::ManagerExt;
     use tauri_plugin_dialog::DialogExt;
-    let mut context = tauri::generate_context!();
+    let mut context = crate::context();
     context.config_mut().app.windows.clear();
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
